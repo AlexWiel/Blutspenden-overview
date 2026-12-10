@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "last_attempt": "2026-12-09T20:00:07.757843+01:00",
-  "last_successful_fetch": "2026-12-09T20:00:07.757843+01:00",
+  "last_attempt": "2026-12-10T21:56:44.841205+01:00",
+  "last_successful_fetch": "2026-12-10T21:56:44.841205+01:00",
   "state": "ok",
   "fetched_counts": {
-    "Klagenfurt am Wörthersee": 2,
+    "Klagenfurt am Wörthersee": 26,
     "Tamsweg": 0
   },
   "error": null
