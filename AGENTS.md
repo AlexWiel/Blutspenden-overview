@@ -10,7 +10,7 @@ bei kürzerem Vormonat auf dessen letzten Tag gekürzt.
 
 Quellenrecherche, manueller Datenimport, validierter JSON-Bestand und lokales
 Archiv und statische Website sind implementiert. GitHub-Pages-Deployment von
-`main` ist eingerichtet, einschließlich täglichem und manuellem Datenabruf.
+`main` ist eingerichtet, einschließlich monatlichem und manuellem Datenabruf.
 `PLAN.md` beschreibt die Phasen und ihren Fortschritt;
 `docs/phase-1-datenquelle.md` enthält die belegten Erkenntnisse zur Quelle.
 Geplante Komponenten nicht als bereits vorhanden beschreiben.
@@ -153,7 +153,7 @@ Mock-Antworten verwenden; die öffentliche Quelle nicht absichtlich überlasten.
   Betrieb zu klären; das verlinkte Impressum enthält eine Beschränkung. Details
   stehen im Quellenbericht. Keine Kontaktaufnahme ohne entsprechenden Auftrag.
 - Requests begrenzen, Timeouts und Backoff vorsehen; TLS-Prüfung und Cloud-Proxy
-  beibehalten. Einmal täglicher Abruf ist eine Planung, keine bestätigte Quellvorgabe.
+  beibehalten. Einmal monatlicher Abruf ist eine Planung, keine bestätigte Quellvorgabe.
 
 ## Arbeitsweise
 
@@ -167,7 +167,7 @@ aktualisieren. Bei späterem Pages-Deployment den Projektpfad
 
 ## Automatische Aktualisierung
 
-Der Workflow läuft täglich ab 05:17 UTC (06:17 Wien im Winter, 07:17 im Sommer).
+Der Workflow läuft am 1. jedes Monats ab 05:17 UTC (06:17 Wien im Winter, 07:17 im Sommer).
 Manuelle Läufe aktualisieren standardmäßig ebenfalls Daten (`refresh_data=true`);
 mit `false` sowie bei normalen Code-Pushes wird nur der gespeicherte Stand deployt.
 `scripts/persist_refresh.sh` speichert ausschließlich die zwei JSON-Dateien auf
@@ -178,5 +178,5 @@ exportierten Daten-Commit bauen und deployen. Bei Quellfehlern werden gültige a
 Daten mit neuem Fehlerstatus veröffentlicht; ein separater Abschlussjob macht den
 Workflow rot. Fehlerfälle offline testen, nicht absichtlich auf der Live-Seite erzeugen.
 Browserfixtures unter `tests/fixtures/` sind feste Teststände und dürfen nicht
-unbesehen durch tägliche Produktdaten ersetzt werden. Beim Voraussetzungen-Link
+unbesehen durch aktuelle Produktdaten ersetzt werden. Beim Voraussetzungen-Link
 nur die offizielle Zielseite verlinken, keine eigene medizinische Liste pflegen.

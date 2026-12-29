@@ -12,7 +12,7 @@ on:
       - scripts/persist_refresh.sh
       - .github/workflows/pages.yml
   schedule:
-    - cron: '17 5 * * *'
+    - cron: '17 5 1 * *'
   workflow_dispatch:
     inputs:
       refresh_data:

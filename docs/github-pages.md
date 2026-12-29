@@ -8,7 +8,7 @@ Commit `c20c184` auf `main`.
 ## Ablauf
 
 `.github/workflows/pages.yml` wird bei relevanten Änderungen auf `main` sowie
-täglich per Zeitplan sowie manuell über GitHub Actions ausgelöst. Die GitHub-Pages-Einstellung ist
+monatlich per Zeitplan sowie manuell über GitHub Actions ausgelöst. Die GitHub-Pages-Einstellung ist
 **Source: GitHub Actions**. Die Deployment-Umgebung `github-pages` erlaubt `main`;
 diese Branch-Beschränkung wurde beibehalten. Der Feature-Branch muss für weitere
 Veröffentlichungen zunächst nach `main` übernommen werden.
@@ -28,11 +28,13 @@ Der Build hat ausschließlich `contents: read`.
 Die für die Erstaktivierung benötigte Pages-Einstellung wurde vom Repository-Inhaber
 in GitHub gesetzt; dafür wurde kein zusätzliches Secret hinterlegt.
 
-## Tägliche und manuelle Aktualisierung
+## Monatliche und manuelle Aktualisierung
 
-Der Zeitplan `17 5 * * *` startet täglich ab **05:17 UTC**: in Wien um 06:17 Uhr
+Der Zeitplan `17 5 1 * *` startet am 1. jedes Monats ab **05:17 UTC**: in Wien um 06:17 Uhr
 im Winter und 07:17 Uhr im Sommer. GitHub kann geplante Läufe verzögert starten.
-Zeitpläne laufen ausschließlich auf dem Default-Branch `main`.
+Zeitpläne laufen ausschließlich auf dem Default-Branch `main`. Neue Termine und
+Absagen erscheinen ohne manuellen Lauf erst beim nächsten Monatsabruf; ab 36 Stunden
+nach dem letzten erfolgreichen Abruf warnt die Website vor alten Daten.
 
 Manuell: **Actions → Website auf GitHub Pages veröffentlichen → Run workflow →
 main**. Die Option **refresh_data** ist standardmäßig aktiviert und ruft neue

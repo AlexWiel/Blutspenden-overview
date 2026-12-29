@@ -4,7 +4,7 @@ GitHub-Pages-Übersicht über Blutspendetermine des Österreichischen Roten
 Kreuzes in Klagenfurt am Wörthersee und Tamsweg, einschließlich eines monatlichen
 Rückblicks. Datenimport, lokales Archiv und responsive Website sind implementiert.
 Die Website ist veröffentlicht: https://alexwiel.github.io/Blutspenden-overview/
-Neue Termine werden täglich über GitHub Actions abgerufen, archiviert und
+Neue Termine werden einmal im Monat über GitHub Actions abgerufen, archiviert und
 anschließend veröffentlicht. Ein manueller Start ist ebenfalls möglich.
 
 ## Voraussetzungen und Datenimport
@@ -42,7 +42,7 @@ Die Anwendung verwendet relative Pfade und funktioniert auch unter dem
 GitHub-Pages-Projektpfad `/Blutspenden-overview/`.
 
 Die Anzeige eines gespeicherten Datenstands führt selbst keinen neuen Quellabruf
-aus. Der tägliche Workflow läuft ab 05:17 UTC (Wien: 06:17 im Winter, 07:17 im
+aus. Der monatliche Workflow läuft am 1. des Monats ab 05:17 UTC (Wien: 06:17 im Winter, 07:17 im
 Sommer). Für einen zusätzlichen Abruf in GitHub Actions den Workflow manuell mit
 aktivierter Option `refresh_data` starten; lokal ist der Import ebenfalls möglich. Die Seite ist als unabhängige
 Übersicht gekennzeichnet; die offiziellen Angaben sind maßgeblich.
@@ -87,7 +87,7 @@ Ein zusätzlicher Build-Schritt ist für die statische Website nicht nötig.
 
 Änderungen an Website oder Daten auf `main` werden nach erfolgreichen Tests über
 GitHub Actions veröffentlicht. Ein manueller Lauf ist ebenfalls möglich. Der
-Tageslauf startet ab 06:17 Uhr
+Monatslauf startet am 1. des Monats ab 06:17 Uhr
 Wiener Winterzeit beziehungsweise 07:17 Uhr Sommerzeit (05:17 UTC); GitHub kann
 ihn verzögern. Bei Zeitplan- und manuellen Aktualisierungsläufen werden neue
 Termine vor der
@@ -112,8 +112,7 @@ ist nicht verfügbar. Verschwinden aus der Suche bedeutet „unklar“, keine be
 Absage. Ein fehlgeschlagener Abruf erhält gültige Termine, veröffentlicht den
 Fehlerstatus und markiert den Workflow als fehlgeschlagen. Bei Infrastrukturfehlern
 bleibt die bisherige Website erhalten; nach 36 Stunden warnt sie vor alten Daten.
-Der tägliche Zeitplan ist eingerichtet, seine erste zeitgesteuerte Ausführung ist
-noch nicht beobachtet. Manuelle Aktualisierung einschließlich Archiv-Commit und
+Zwischen den monatlichen Abrufen erscheint diese Warnung daher regelmäßig. Manuelle Aktualisierung einschließlich Archiv-Commit und
 Deployment ist nachgewiesen.
 
 ## Dokumentation

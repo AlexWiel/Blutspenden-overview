@@ -10,7 +10,7 @@ Eine statische Website auf GitHub Pages zeigt aktuelle und kommende Blutspendete
 - Gefiltert wird anhand des Veranstaltungsorts innerhalb der beiden Städte; Termine in Nachbargemeinden gehören zunächst nicht zum Umfang.
 - Für Anzeige und Datumsberechnung gilt `Europe/Vienna`, einschließlich Sommerzeit.
 - Die Website verwendet HTML, CSS und JavaScript ohne Framework. Ein Python-Skript erzeugt die Termindaten als JSON.
-- GitHub Actions aktualisiert die Daten täglich und auf manuellen Wunsch und veröffentlicht die Seite auf GitHub Pages.
+- GitHub Actions aktualisiert die Daten monatlich und auf manuellen Wunsch und veröffentlicht die Seite auf GitHub Pages.
 - Die Abrufmethode ist öffentliche HTML-Suche mit Pagination und offiziell verlinkten Einzeltermin-ICS; siehe Quellenbericht.
 
 ## Vorgehen
@@ -80,6 +80,8 @@ Die Phasen in dieser Reihenfolge bearbeiten. Aufgaben erst nach erfolgreicher Pr
 
 **Ergänzung 17.11.2026:** Sichtbarer Voraussetzungen-Link zur offiziellen RK-FAQ geprüft und umgesetzt. Tageszeitplan `05:17 UTC`, manueller Abruf mit `refresh_data`, Archiv-Commit auf `main`, Fehlerstatus-Veröffentlichung und Rechteaufteilung implementiert. 108 lokale Prüfungen bestanden (77 Python, 12 Browser, 19 JavaScript); vollständiger manueller GitHub-Actions-Lauf `44111310168` erfolgreich (Abruf, Daten-Commit `ceb3178`, Build und Deployment). Auch der Push-Deployment-Lauf `44111309979` war erfolgreich. Voraussetzungen-Link und neuer Abrufzeitpunkt wurden auf der öffentlichen Seite geprüft.
 
+**Änderung 29.12.2026:** Automatischer Abruf auf Wunsch von täglich auf monatlich umgestellt (`17 5 1 * *`). Die geplanten Läufe seit 23.12.2026 scheiterten an HTTP 403 der Quelle; die Umstellung behebt diese Ablehnung nicht.
+
 ### 5. Funktion und Datenqualität prüfen
 
 - [x] Tests für Stadtfilter, Dubletten, Aktualisierungen und Archivaufbewahrung ausführen.
@@ -112,5 +114,5 @@ Die Phasen in dieser Reihenfolge bearbeiten. Aufgaben erst nach erfolgreicher Pr
 - `termine.blut.at` ist inzwischen erreichbar und laut aktuellem Umgebungsstatus freigegeben. Bei dieser Recherche wurde keine Umgebungskonfiguration geändert und keine Umgebung veröffentlicht.
 - Phase 2: manueller Import, JSON-Validierung, Dublettenerkennung, Archiv und separater Abrufstatus implementiert und geprüft. Erster Archivaufbau ab 17.11.2026; kein vollständiger anfänglicher Rückblickmonat.
 - Phase 3: Website implementiert und lokal geprüft.
-- Phase 4: täglicher und manueller Datenabruf, automatische Archivpersistierung und Pages-Deployment von `main` eingerichtet; Ablauf und Nachweise siehe Deployment-Dokumentation.
+- Phase 4: monatlicher und manueller Datenabruf, automatische Archivpersistierung und Pages-Deployment von `main` eingerichtet; Ablauf und Nachweise siehe Deployment-Dokumentation.
 - Phase 5–6: parallel bearbeitet; Gesamtprüfung und Betriebsdokumentation ergänzt. Erfolgreiches bestehendes Deployment über GitHub erneut bestätigt; direkter Pages-Abruf in der aktuellen Umgebung durch Proxy-403 blockiert. Die Nutzungsgrundlage bleibt offen. Siehe [Phase 5](docs/phase-5-pruefung.md) und [Phase 6](docs/phase-6-abschluss.md).
